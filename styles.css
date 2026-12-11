@@ -557,8 +557,17 @@ body.menu-open .menu-scrim { opacity: 1; visibility: visible; }
   .about-grid { grid-template-columns: minmax(0, 1fr); gap: 28px; }
   .about-side { position: static; }
   .about-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .about-facts { grid-template-columns: minmax(0, 1fr); }
-  .about-fact .fact-dots { visibility: hidden; }   /* on phones long lines wrap: no stray leader dots */
+  /* phones: roomier facts. Each dated entry is a small block, the year on its own line above
+     the text, with more space between entries and between the groups */
+  .about-facts { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  .about-fact h3 { margin-bottom: 16px; }
+  .about-fact ul { padding-left: 2ch; }
+  .about-fact li { padding: 7px 0; line-height: 1.55; }
+  .about-fact li.dated { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; padding: 9px 0; }
+  .about-fact li.dated::before { display: none; }
+  .about-fact .fact-dots { display: none; }
+  .about-fact .fact-y { order: -1; font-size: 12px; font-weight: 800; letter-spacing: .06em; color: var(--fg); }
+  .about-fact .fact-t { font-size: 14px; }
   .rail { display: none; }
   .site-header { grid-template-columns: 1fr auto; }
   .hdr-col { display: none; }

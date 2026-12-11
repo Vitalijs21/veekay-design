@@ -53,8 +53,8 @@ const CONFIG = {
     ],
     facts: [
       { title: 'Education', wide: true, items: [
-        'M.A. Graphic Design & Visual Experience — SCAD, 2024',
-        'B.F.A. Graphic Design, Photography minor — SCAD, 2022',
+        'M.A. Graphic Design & Visual Experience — Savannah College of Art and Design (SCAD), 2024',
+        'B.F.A. Graphic Design, Photography minor — Savannah College of Art and Design (SCAD), 2022',
       ] },
       { title: 'Experience', wide: true, items: [
         'Graphic Designer — ITA Group, 2026',
