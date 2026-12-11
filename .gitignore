@@ -1,0 +1,9 @@
+# Not published: build scripts, data and the contact-form script source (kept locally)
+tools/
+# local backup of the full-size SPCO film (the site uses the smaller video.mp4)
+assets/work/spco/video-original.mp4
+# editor / OS clutter
+.DS_Store
+Thumbs.db
+desktop.ini
+.claude/

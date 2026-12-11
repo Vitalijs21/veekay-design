@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VeeKay Design · Branding, Creative Direction &amp; Web Design</title>
+  <meta name="description" content="An independent branding, creative direction and web design studio. Portfolio rendered entirely in ASCII.">
+  <meta name="theme-color" content="#0b0d12">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Unbounded:wght@800&family=JetBrains+Mono:wght@400;700;800&family=Yellowtail&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=27">
+</head>
+<body class="is-booting">
+
+  <!-- boot screen -->
+  <div id="boot" aria-hidden="true">
+    <pre id="boot-log"></pre>
+  </div>
+
+  <!-- header -->
+  <header class="site-header">
+    <a class="logo" href="#top" aria-label="Home">
+      <img class="logo-full logo-img" src="assets/veekay-logo.png" alt="VeeKay Design" width="1047" height="377">
+      <span class="logo-mini">[V/K]</span>
+    </a>
+    <p class="hdr-col" data-config="headerLine"></p>
+    <p class="hdr-col">
+      <a href="#" data-config-href="email" data-config="email" data-scramble></a><br>
+      <span id="clock">--:--:--</span>
+    </p>
+    <div class="hdr-right">
+      <nav class="hdr-social" aria-label="Social profiles"></nav>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">
+        <span data-scramble>MENU</span> <span class="menu-ico" aria-hidden="true">≡</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- vertical social rail -->
+  <nav class="rail" aria-label="Social links"></nav>
+
+  <!-- slide-in menu -->
+  <aside id="menu" class="menu" aria-hidden="true">
+    <div class="menu-top">
+      <span class="menu-path">~/veekay-design/menu</span>
+      <button class="menu-close" type="button" data-scramble>CLOSE [x]</button>
+    </div>
+    <nav class="menu-nav" aria-label="Main">
+      <a href="#top" data-scramble>HOME</a>
+      <a href="#about-us" data-scramble>ABOUT</a>
+      <a href="#work" data-scramble>WORK</a>
+    </nav>
+    <ol class="menu-works"></ol>
+    <a class="menu-contact" href="#contact" data-scramble>CONTACT</a>
+  </aside>
+
+  <main id="top">
+
+    <!-- SKY: one cloud layer behind the hero and the cloud scene; scroll position alone moves it -->
+    <div class="sky-wrap">
+    <div class="sky" aria-hidden="true"><canvas class="ascii" id="sky-canvas"></canvas></div>
+
+    <!-- HERO -->
+    <section class="hero">
+      <h1 class="sr-only" data-config="heroAlt"></h1>
+      <canvas class="ascii" id="hero-canvas" aria-hidden="true"></canvas>
+      <a class="scroll-hint" href="#reel" aria-label="Scroll down"><span>|</span><span>|</span><span>v</span></a>
+    </section>
+
+    <!-- CLOUDS: a pinned scroll scene; the clouds drift, clear, and become the quote (CONFIG.clouds) -->
+    <section id="reel" class="reel-wrap">
+      <div class="reel">
+        <p class="reel-line" aria-hidden="true"></p>
+        <p class="reel-sr sr-only"></p>
+      </div>
+    </section>
+    </div>
+
+    <!-- STATEMENT -->
+    <section id="about" class="statement">
+      <pre class="cloud-decor" aria-hidden="true"></pre>
+      <p class="label">// <span data-config="name"></span></p>
+      <p class="statement-text" data-config="statement"></p>
+      <a class="btn" href="#about-us"><span data-scramble>ABOUT US</span> <span class="btn-arrow">——&gt;</span></a>
+    </section>
+
+    <!-- WORK INDEX (hover a row to peek at the project) -->
+    <section id="work" class="work">
+      <div class="section-head">
+        <span>/// SELECTED WORK</span>
+        <span class="rule" aria-hidden="true"></span>
+        <span class="count"></span>
+      </div>
+      <ol class="index-list"></ol>
+    </section>
+
+    <!-- ABOUT US (text in CONFIG.about) -->
+    <section id="about-us" class="about">
+      <div class="section-head">
+        <span>/// ABOUT US</span>
+        <span class="rule" aria-hidden="true"></span>
+        <span>ATLANTA, GA</span>
+      </div>
+      <div class="about-grid">
+        <div class="about-side">
+          <p class="label">// <span data-config="name"></span></p>
+          <ul class="about-stats"></ul>
+        </div>
+        <div class="about-main">
+          <h2 class="about-lead"></h2>
+          <div class="about-body"></div>
+          <div class="about-facts"></div>
+          <a class="btn about-cta" href="#contact"><span data-scramble>START A PROJECT</span> <span class="btn-arrow">——&gt;</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES MARQUEE -->
+    <section class="marquee" aria-label="Services">
+      <div class="marquee-row"><div class="marquee-track" data-marquee="services"></div></div>
+      <div class="marquee-row reverse outline"><div class="marquee-track" data-marquee="services"></div></div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="contact">
+      <h2 class="sr-only">Contact</h2>
+      <canvas class="ascii" id="contact-canvas" aria-hidden="true"></canvas>
+
+      <!-- project enquiry form (where it sends: CONFIG.form in main.js) -->
+      <form class="cform" id="cform" novalidate>
+        <div class="cf-head">
+          <span>/// START A PROJECT</span>
+          <span class="cf-rule" aria-hidden="true"></span>
+          <span>* REQUIRED</span>
+        </div>
+        <div class="cf-grid">
+          <div class="cf-field">
+            <label for="cf-name"><span class="cf-n">01</span> Name <b>*</b></label>
+            <input id="cf-name" name="name" type="text" autocomplete="name" required maxlength="120" placeholder="Your name" aria-describedby="cf-name-err">
+            <span class="cf-err" id="cf-name-err" aria-live="polite"></span>
+          </div>
+          <div class="cf-field">
+            <label for="cf-company"><span class="cf-n">02</span> Company <i>(if applicable)</i></label>
+            <input id="cf-company" name="company" type="text" autocomplete="organization" maxlength="160" placeholder="Company or organization">
+          </div>
+          <div class="cf-field">
+            <label for="cf-email"><span class="cf-n">03</span> Email <b>*</b></label>
+            <input id="cf-email" name="email" type="email" autocomplete="email" required maxlength="200" placeholder="you@company.com" aria-describedby="cf-email-err">
+            <span class="cf-err" id="cf-email-err" aria-live="polite"></span>
+          </div>
+          <div class="cf-field">
+            <label for="cf-phone"><span class="cf-n">04</span> Phone</label>
+            <input id="cf-phone" name="phone" type="tel" autocomplete="tel" maxlength="40" placeholder="+1 (000) 000-0000" aria-describedby="cf-phone-err">
+            <span class="cf-err" id="cf-phone-err" aria-live="polite"></span>
+          </div>
+          <div class="cf-field cf-wide">
+            <label for="cf-message"><span class="cf-n">05</span> About the project <b>*</b></label>
+            <textarea id="cf-message" name="message" rows="6" required maxlength="5000" placeholder="What are you working on? Goals, timeline, budget, anything that helps." aria-describedby="cf-message-err"></textarea>
+            <span class="cf-err" id="cf-message-err" aria-live="polite"></span>
+          </div>
+          <div class="cf-field cf-wide">
+            <span class="cf-label" id="cf-file-label"><span class="cf-n">06</span> Brief <i>(optional · one PDF · max 10 MB)</i></span>
+            <label class="cf-drop" for="cf-file">
+              <input id="cf-file" name="attachment" type="file" accept="application/pdf,.pdf" aria-labelledby="cf-file-label" aria-describedby="cf-file-err">
+              <span class="cf-drop-empty">[ + ATTACH A PDF ] <span>or drop it here</span></span>
+              <span class="cf-drop-file" hidden><span class="cf-file-name"></span><button type="button" class="cf-file-x" aria-label="Remove the attached PDF">[ REMOVE × ]</button></span>
+            </label>
+            <span class="cf-err" id="cf-file-err" aria-live="polite"></span>
+          </div>
+          <!-- spam trap: real visitors never see or fill this -->
+          <div class="cf-trap" aria-hidden="true"><label>Leave empty <input name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
+        </div>
+        <div class="cf-foot">
+          <button type="submit" class="cf-send"><span data-scramble>[ SEND MESSAGE ]</span> <span class="cf-arr">——&gt;</span></button>
+          <p class="cf-status" role="status" aria-live="polite"></p>
+        </div>
+      </form>
+
+      <div class="contact-grid">
+        <div class="contact-col">
+          <p data-config="location"></p>
+          <p>Available worldwide.</p>
+          <br>
+          <p><a href="#" data-config-href="email" data-config="email" data-scramble></a></p>
+          <p><a href="#" data-config-href="phone" data-config="phone" data-scramble></a></p>
+        </div>
+        <div class="contact-col">
+          <p class="mini-head">Services</p>
+          <ul class="services-list"></ul>
+        </div>
+        <div class="contact-col socials"></div>
+      </div>
+      <footer class="footer">
+        <a href="#top" class="back-top"><span data-scramble>BACK TO TOP</span> ^</a>
+        <pre class="footer-smile" aria-hidden="true"> .-""""-.
+/  o  o  \
+|  \__/  |
+ \      /
+  '----'</pre>
+        <p class="credit">
+          <span>&copy; <span class="year"></span> <span data-config="name"></span></span>
+          <span>Set in JetBrains Mono. Rendered in characters.</span>
+        </p>
+      </footer>
+    </section>
+  </main>
+
+  <!-- floating smile button -->
+  <a class="smile" href="#contact" aria-label="Say hello"><span>^_^</span></a>
+
+  <!-- project preview that follows the pointer over the work index -->
+  <div class="peek" aria-hidden="true">
+    <canvas class="ascii"></canvas>
+  </div>
+
+  <script src="main.js?v=70"></script>
+</body>
+</html>
