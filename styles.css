@@ -338,7 +338,9 @@ body:not(.is-booting) #boot { opacity: 0; visibility: hidden; }
   transition: background .15s, color .15s, padding .25s var(--ease);
 }
 .index-row .n { color: var(--dim); font-size: 12px; }
-.index-row .t { font-size: clamp(22px, 3.4vw, 46px); font-weight: 800; letter-spacing: -.04em; line-height: 1.05; text-transform: uppercase; }
+/* desktop title size: shrinks with the screen just enough that the longest title
+   ("Solving Problems Creating Opportunities") stays on one line; capped at 46px */
+.index-row .t { font-size: clamp(18px, calc((100vw - 634px) / 22.6), 46px); font-weight: 800; letter-spacing: -.04em; line-height: 1.05; text-transform: uppercase; }
 /* awards sit in their own column, so they line up down the list:
    "IDA" in ASCII, then the level and year, in the metal's colour */
 .index-list { --aw-w: 108px; }
