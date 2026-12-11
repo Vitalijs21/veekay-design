@@ -327,7 +327,22 @@ const CONFIG = {
       this.opts = opts;
       this.palette = opts.palette;
       this.revealStart = null;
+      this.boom = null;       // a click explosion in progress: { x, y (cells), t0 }
+      this.lastT = 0;
       this.layout();
+    }
+    /** is there lettering (the logo) at this point of the canvas (css px), within a cell or two? */
+    hitsLetters(px, py) {
+      const s = this.s, x = Math.round(s.cellX(px)), y = Math.round(s.cellY(py));
+      for (let j = y - 1; j <= y + 1; j++) for (let i = x - 2; i <= x + 2; i++) {
+        if (i < 0 || j < 0 || i >= s.cols || j >= s.rows) continue;
+        for (const g of this.groups) if (g.m[j * s.cols + i] > 0.12) return true;
+      }
+      return false;
+    }
+    /** burst the lettering outward from this point (css px); it flies back on its own */
+    explodeAt(px, py) {
+      this.boom = { x: this.s.cellX(px), y: this.s.cellY(py), t0: this.lastT };
     }
     layout() {
       if (!this.s.resize()) return;
@@ -343,12 +358,27 @@ const CONFIG = {
       const s = this.s, { cols, rows } = s;
       if (!cols) return;
       if (this.revealStart === null) this.revealStart = t;
+      this.lastT = t;
       const p = REDUCED ? 2 : (t - this.revealStart) / (this.opts.revealDur || 1.4);
       const accent = this.opts.accent;
       const lp = localPointer(s);
       const R = Math.max(8, cols * 0.06);
       const aspect = s.chh / s.cw;
       s.clear();
+
+      // click explosion: letters burst out from the click, flicker as glyphs, fly back and settle
+      let boomEnv = 0, B = null;
+      const flyers = [];
+      if (this.boom) {
+        const bt = (t - this.boom.t0) / 0.85;
+        if (bt >= 1) this.boom = null;
+        else {
+          B = this.boom;
+          boomEnv = bt < 0.28 ? 1 - Math.pow(1 - bt / 0.28, 3)          // out fast
+            : (() => { const u = (bt - 0.28) / 0.72; return 1 - (u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2); })(); // ease home
+        }
+      }
+      const reach = cols * 0.16;
       if (this.opts.beforeFrame) this.opts.beforeFrame(s, t, this.extra);
 
       const bg = this.opts.background;
@@ -387,12 +417,28 @@ const CONFIG = {
             let c = grp.color;
             if (f > 0.2 && Math.random() < f * 0.7) { ch = pick(GLYPHS); c = grp.hot; }
             else if (Math.random() < 0.0025) ch = pick(GLYPHS);
+            if (B && boomEnv > 0.02) {
+              // this letter's flight: away from the click, nearer ones further, with a little swirl
+              let dx = x - B.x, dy = (y - B.y) * aspect;
+              const d = Math.hypot(dx, dy) || 0.5;
+              const sw = (hash(x, y, 13) - 0.5) * 0.9, cs = Math.cos(sw), sn = Math.sin(sw);
+              const ux = (dx / d) * cs - (dy / d) * sn, uy = (dx / d) * sn + (dy / d) * cs;
+              const amp = boomEnv * reach * (0.5 + 0.9 * hash(x, y, 9)) / (1 + d / (cols * 0.09));
+              const ox = ux * amp, oy = (uy * amp) / aspect - boomEnv * hash(x, y, 4) * 1.2;
+              if (Math.abs(ox) > 0.5 || Math.abs(oy) > 0.5) {
+                const glitch = boomEnv > 0.15 && Math.random() < 0.55;
+                flyers.push(x + ox, y + oy, glitch ? pick(GLYPHS) : ch, glitch && hash(x, y, 21) < 0.25 ? accent : c);
+                break;   // it is in the air: nothing at home
+              }
+            }
             s.set(x, y, ch, c);
             break;
           }
           if (!drawn && bg) bg(s, x, y, t, f, this.extra);
         }
       }
+      // the flying letters, on top
+      for (let k = 0; k < flyers.length; k += 4) s.set(Math.round(flyers[k]), Math.round(flyers[k + 1]), flyers[k + 2], flyers[k + 3]);
       for (const tx of this.texts) {
         const cx = Math.round(s.cellX(tx.x) - (tx.align === 'center' ? tx.text.length / 2 : 0));
         const cy = Math.round(s.cellY(tx.y));
@@ -1810,7 +1856,7 @@ const CONFIG = {
     boot(ready);
 
     ready.then(() => {
-      register(new TypeScene($('#hero-canvas'), {
+      const hero = register(new TypeScene($('#hero-canvas'), {
         size: (w) => (heroLogoImg ? (w < 700 ? 4.5 : w < 1200 ? 7 : 8) : (w < 700 ? 7 : w < 1200 ? 9 : 10)),
         palette: [C.fg, C.dim, C.shade, C.red, C.logo],
         cover: C.bg,      // each logo cell sits on the page colour, so it stays clear of the clouds
@@ -1819,6 +1865,13 @@ const CONFIG = {
         layout: heroLayout,
         revealDur: 1.6,
       }));
+      // click the logo (with a mouse) and it bursts apart, then puts itself back together
+      $('.hero').addEventListener('click', (e) => {
+        if (!isMouse(e) || REDUCED || e.target.closest('a')) return;
+        const r = hero.s.canvas.getBoundingClientRect();
+        const px = e.clientX - r.left, py = e.clientY - r.top;
+        if (hero.hitsLetters(px, py)) hero.explodeAt(px, py);
+      });
 
       register(new SkyScene($('#sky-canvas')));
       bindCloudDecor($('.cloud-decor'));
