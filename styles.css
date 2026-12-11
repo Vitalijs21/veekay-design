@@ -267,10 +267,18 @@ body:not(.is-booting) #boot { opacity: 0; visibility: hidden; }
   display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 40px;
   margin: 48px 0 44px; max-width: 900px;
 }
+.about-fact.wide { grid-column: 1 / -1; }
 .about-fact h3 { font-size: 11px; font-weight: 700; letter-spacing: .1em; color: var(--fg); margin: 0 0 12px; }
 .about-fact ul { list-style: none; padding: 0 0 0 1.6ch; margin: 0; border-left: 1px dashed var(--faint); }
 .about-fact li { color: var(--dim); font-size: 13px; line-height: 1.6; padding: 3px 0; }
 .about-fact li::before { content: "- "; color: var(--faint); }
+/* dated lines: text, a dotted leader, then the year on the right of the same line (never wraps) */
+.about-fact li.dated { display: flex; align-items: baseline; gap: 8px; }
+.about-fact li.dated::before { flex: none; margin-right: -8px; }
+.about-fact .fact-t { min-width: 0; }
+.about-fact .fact-dots { contain: inline-size; flex: 1 1 2ch; min-width: 2ch; height: 1em; overflow: hidden; color: var(--faint); align-self: flex-end; }
+.about-fact .fact-dots::before { content: "........................................................................................................"; white-space: nowrap; }
+.about-fact .fact-y { flex: none; white-space: nowrap; color: var(--fg); }
 .about-cta { grid-column: auto; }
 
 /* --------------------------------------------------------------------------
@@ -546,10 +554,11 @@ body.menu-open .menu-scrim { opacity: 1; visibility: visible; }
    -------------------------------------------------------------------------- */
 @media (max-width: 900px) {
   :root { --rail: 0px; }
-  .about-grid { grid-template-columns: 1fr; gap: 28px; }
+  .about-grid { grid-template-columns: minmax(0, 1fr); gap: 28px; }
   .about-side { position: static; }
   .about-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .about-facts { grid-template-columns: 1fr; }
+  .about-facts { grid-template-columns: minmax(0, 1fr); }
+  .about-fact .fact-dots { visibility: hidden; }   /* on phones long lines wrap: no stray leader dots */
   .rail { display: none; }
   .site-header { grid-template-columns: 1fr auto; }
   .hdr-col { display: none; }

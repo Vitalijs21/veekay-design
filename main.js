@@ -52,11 +52,11 @@ const CONFIG = {
       { n: '2024', label: 'Studio est.' },
     ],
     facts: [
-      { title: 'Education', items: [
+      { title: 'Education', wide: true, items: [
         'M.A. Graphic Design & Visual Experience — SCAD, 2024',
         'B.F.A. Graphic Design, Photography minor — SCAD, 2022',
       ] },
-      { title: 'Experience', items: [
+      { title: 'Experience', wide: true, items: [
         'Graphic Designer — ITA Group, 2026',
         'Graphic Designer — Hartmann Studios, 2024–2026',
         'Graphic & Product Designer — Delta Air Lines, 2023',
@@ -1488,10 +1488,19 @@ const CONFIG = {
     }));
     const facts = $('.about-facts', root);
     facts.replaceChildren(...A.facts.map((f) => {
-      const box = el('div', { class: 'about-fact' });
+      const box = el('div', { class: f.wide ? 'about-fact wide' : 'about-fact' });   // wide: spans both columns, so long lines fit on one line
       box.append(el('h3', {}, `+-- ${f.title.toUpperCase()}`));
       const ul = el('ul');
-      f.items.forEach((t) => ul.append(el('li', {}, t)));
+      f.items.forEach((t) => {
+        // "…, 2024" or "…, 2022–2023": the years go to the right of the same line, after a dotted leader
+        const m = t.match(/^(.*?),\s*(\d{4}(?:\s*[–-]\s*\d{4})?)$/);
+        const li = el('li');
+        if (m) {
+          li.classList.add('dated');
+          li.append(el('span', { class: 'fact-t' }, m[1]), el('span', { class: 'fact-dots', 'aria-hidden': 'true' }), el('span', { class: 'fact-y' }, m[2]));
+        } else li.textContent = t;
+        ul.append(li);
+      });
       box.append(ul);
       return box;
     }));
