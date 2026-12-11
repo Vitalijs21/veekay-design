@@ -42,7 +42,7 @@
 .award .aw-t span:last-child { opacity: .75; }
 
 /* framed figure ----------------------------------------------------------- */
-.fig { --fb: 12px; position: relative; padding: var(--fb); color: #3b4150; transition: color .25s; }
+.fig { --fb: 20px; position: relative; padding: var(--fb); color: #3b4150; transition: color .25s; }
 .fig:hover { color: var(--red); }
 .fig-box { position: relative; overflow: hidden; background: var(--bg-2); }
 .fig-box img, .fig-box video { display: block; width: 100%; height: auto; }
@@ -64,7 +64,7 @@
 .fig figcaption span { position: absolute; padding: 0 6px; background: var(--bg); color: var(--dim); transition: color .25s; }
 .fig .fig-n { left: 0; top: 0; }
 .fig .fig-d { right: 0; bottom: 0; }
-.fig:hover figcaption span { color: var(--red); }
+@media (hover: hover) { .fig:hover figcaption span { color: var(--red); } }
 
 /* the first picture turns into ASCII and back (work.js); every other picture stays plain */
 .fig-hero { margin: 0 calc(var(--fb) * -1); }
@@ -128,7 +128,7 @@
 .jrow { display: flex; gap: 14px; align-items: flex-start; }
 .jrow.last { width: calc(var(--fill) * 100%); }
 .jrow .g-item { flex: var(--ar) 1 calc(var(--fb, 12px) * 2); min-width: 0; }
-.jrow .fig { --fb: 12px; }
+.jrow .fig { --fb: 20px; }
 .blk-quote .quote span { color: var(--red); }
 
 .blk-video .fig { max-width: 1280px; margin: 0 auto; }
@@ -182,7 +182,7 @@
   .mrow .cell { flex-basis: 40%; }
   .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .jrow, .jrow.last { display: grid; width: auto; }
-  .fig { --fb: 10px; }
+  .fig { --fb: 15px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .js .reveal { opacity: 1; transform: none; transition: none; }

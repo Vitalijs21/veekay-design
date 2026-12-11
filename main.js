@@ -1732,11 +1732,13 @@ const CONFIG = {
   function bindPeek() {
     const peek = register(new Peek($('.peek')));
     const strip = register(new Strip());
-    const mouse = (e) => e.pointerType !== 'touch';
+    // only with a real mouse on a device that can hover: phones and tablets get no hover effects
+    const canHover = matchMedia('(hover: hover) and (pointer: fine)');
+    const mouse = (e) => e.pointerType === 'mouse' && canHover.matches;
     CONFIG.projects.forEach((p, i) => {
       p._row.addEventListener('pointerenter', (e) => {
-        glint(p);
         if (!mouse(e)) return;
+        glint(p);
         peek.show(p, i); peek.move(e, p._row);
         strip.show(p, p._row, peek.image(p));
       });

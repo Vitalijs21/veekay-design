@@ -344,10 +344,8 @@ body:not(.is-booting) #boot { opacity: 0; visibility: hidden; }
   .index-row a:hover .n, .index-row a:hover .cat,
   .index-row a:hover .go, .index-row a:hover .dots { color: var(--bg); }
 }
-@media (hover: none) {
-  .index-row a { -webkit-tap-highlight-color: transparent; }
-  .index-row a:active { background: var(--bg-2); box-shadow: inset 3px 0 0 var(--red); }
-}
+/* phones: no hover or tap effects on the rows (a tap simply opens the project) */
+.index-row a { -webkit-tap-highlight-color: transparent; }
 
 /* with a mouse, the hovered row shows a slice of the project in ASCII behind it */
 .index-row a { position: relative; isolation: isolate; }

@@ -293,7 +293,7 @@
     }, { threshold: 0.3 });
     $$('[data-hero]').forEach((f) => heroIO.observe(f));
     $$('.reveal').forEach((s) => revIO.observe(s));
-    $$('[data-decode]').forEach((n) => decode(n));
+    // headings stay still: no glyph decoding
     drawAwards();
   };
   // wait for the mono font so the ASCII grid measures right
