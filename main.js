@@ -17,7 +17,6 @@ const CONFIG = {
   heroAlt: 'VeeKay Design — crafted in Atlanta. Branding, creative direction and web design studio.',
   headerLine: 'Branding, Creative Direction<br>and Web Design Studio',
   email: 'vitalijs.kuceba@veekay.design',
-  phone: '+1 (404) 579-2439',
   // Contact form → your own free Google Apps Script (tools/contact-form.gs), which emails each
   // enquiry, PDF attached, straight to your inbox; nothing is stored anywhere else.
   // Paste the script's Web app URL (ends in /exec) below. Left empty, Send opens the visitor's email app.
@@ -1273,7 +1272,7 @@ const CONFIG = {
     });
     $$('[data-config-href]').forEach((n) => {
       const key = n.dataset.configHref;
-      n.href = key === 'email' ? `mailto:${CONFIG.email}` : `tel:${CONFIG.phone.replace(/[^\d+]/g, '')}`;
+      if (key === 'email') n.href = `mailto:${CONFIG.email}`;
     });
     $$('.year').forEach((n) => (n.textContent = new Date().getFullYear()));
 
