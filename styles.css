@@ -151,6 +151,15 @@ body:not(.is-booting) #boot { opacity: 0; visibility: hidden; }
 .sky canvas.ascii { position: sticky; top: 0; height: 100vh; height: 100svh; }
 .hero { position: relative; z-index: 1; height: 100vh; height: 100svh; min-height: 520px; }
 .hero canvas { position: absolute; inset: 0; }
+/* "EST — 2024" under the logo: real text, on a dark backing so it reads over the clouds */
+.hero-est {
+  position: absolute; left: 50%; transform: translateX(-50%); z-index: 1; margin: 0;
+  padding: 5px 12px; background: var(--bg);
+  font-size: clamp(12px, 1.15vw, 16px); font-weight: 700; letter-spacing: .28em; white-space: nowrap;
+  color: var(--fg); opacity: 0; animation: est-in .8s var(--ease) 1.4s forwards;
+}
+@keyframes est-in { to { opacity: .9; } }
+@media (prefers-reduced-motion: reduce) { .hero-est { animation: none; opacity: .9; } }
 .scroll-hint {
   position: absolute; left: var(--pad); bottom: 28px;
   display: flex; flex-direction: column; align-items: center;

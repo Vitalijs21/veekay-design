@@ -299,7 +299,15 @@ const CONFIG = {
      Pointer
      ------------------------------------------------------------------------ */
   const pointer = { x: -9999, y: -9999, active: false };
-  addEventListener('pointermove', (e) => { pointer.x = e.clientX; pointer.y = e.clientY; pointer.active = true; }, { passive: true });
+  // pointer effects (logo bulge, red glitch in the clouds) follow a real mouse only: on a phone a
+  // tap would otherwise leave the effect stuck where the finger touched
+  const FINE_POINTER = matchMedia('(hover: hover) and (pointer: fine)');
+  const isMouse = (e) => e.pointerType === 'mouse' && FINE_POINTER.matches;
+  addEventListener('pointermove', (e) => {
+    if (!isMouse(e)) { pointer.active = false; return; }
+    pointer.x = e.clientX; pointer.y = e.clientY; pointer.active = true;
+  }, { passive: true });
+  addEventListener('pointerdown', (e) => { if (!isMouse(e)) pointer.active = false; }, { passive: true });
   document.addEventListener('pointerleave', () => { pointer.active = false; });
   addEventListener('blur', () => { pointer.active = false; });
 
@@ -445,9 +453,12 @@ const CONFIG = {
       const bw = W * (mobile ? 0.94 : 0.74), bh = H * (mobile ? 0.4 : 0.58);
       const box = { x: (W - bw) / 2, y: H * (mobile ? 0.48 : 0.46) - bh / 2, w: bw, h: bh };
       const lm = imageMask(s, heroLogoImg, box);
+      // "EST — 2024" is real text (index.html .hero-est), placed just under the logo, so it reads clearly
+      const est = $('.hero-est');
+      if (est) { est.textContent = CONFIG.heroSmall; est.style.top = `${Math.round(lm.bottom + H * 0.045)}px`; est.hidden = false; }
       return {
         groups: [{ color: 4, hot: 0, tex: true, m: lm.m, ramp: '*#%&@' }],
-        texts: [{ text: CONFIG.heroSmall, x: W / 2, y: lm.bottom + H * 0.07, color: 1, align: 'center' }],
+        texts: [],
         extra: {},
       };
     }
@@ -1719,7 +1730,7 @@ const CONFIG = {
   function bindSmile() {
     const s = $('.smile span');
     let hover = false;
-    $('.smile').addEventListener('pointerenter', () => { hover = true; s.textContent = 'o_o'; });
+    $('.smile').addEventListener('pointerenter', (e) => { if (!isMouse(e)) return; hover = true; s.textContent = 'o_o'; });
     $('.smile').addEventListener('pointerleave', () => { hover = false; s.textContent = '^_^'; });
     setInterval(() => {
       if (hover) return;
