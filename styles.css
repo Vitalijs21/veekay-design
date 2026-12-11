@@ -389,41 +389,47 @@ body:not(.is-booting) #boot { opacity: 0; visibility: hidden; }
 }
 .contact ::selection { background: var(--bg); color: var(--red); }
 #contact-canvas { height: clamp(220px, 34vw, 520px); }
-/* enquiry form: dark mono on red, underline fields, a field turns dark while you type in it */
-.cform { margin-top: 5vh; font-size: 13px; }
-.cf-head { display: flex; align-items: center; gap: 16px; font-size: 11px; font-weight: 800; letter-spacing: .1em; margin-bottom: 26px; }
+/* enquiry form: dark mono on red. Every field is a solid dark box with light text, so what you
+   type and the hints read at high contrast; all text on the red is full-strength dark (no fades) */
+.cform { margin-top: 5vh; font-size: 14px; }
+.cf-head { display: flex; align-items: center; gap: 16px; font-size: 12px; font-weight: 800; letter-spacing: .1em; margin-bottom: 26px; }
 .cf-rule { flex: 1; min-width: 0; height: 1em; overflow: hidden; opacity: .55; }
 .cf-rule::before { content: "-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------"; white-space: nowrap; }
 .cf-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 26px 40px; }
 .cf-field { display: grid; gap: 8px; align-content: start; min-width: 0; }
 .cf-wide { grid-column: 1 / -1; }
-.cform label, .cf-label { font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
-.cform label i, .cf-label i { font-style: normal; font-weight: 400; letter-spacing: .04em; text-transform: none; opacity: .75; }
+.cform label, .cf-label { font-size: 12px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+.cform label i, .cf-label i { font-style: normal; font-weight: 600; letter-spacing: .04em; text-transform: none; }
 .cform label b { font-weight: 800; }
-.cf-n { opacity: .6; margin-right: 6px; }
+.cf-n { margin-right: 6px; }
 .cform input:not([type=file]), .cform textarea {
-  width: 100%; font: inherit; font-size: 15px; color: var(--bg);
-  background: transparent; border: 0; border-bottom: 2px solid var(--bg); border-radius: 0;
-  padding: 10px 10px 10px 0; outline: none; resize: vertical;
-  transition: background .2s, color .2s, padding .25s var(--ease);
+  width: 100%; font: inherit; font-size: 16px; color: var(--fg);
+  background: var(--bg); border: 0; border-radius: 0;
+  padding: 13px 14px; outline: none; resize: vertical;
+  transition: box-shadow .2s;
 }
-.cform textarea { min-height: 150px; line-height: 1.6; border: 2px solid var(--bg); padding: 12px; }
-.cform input::placeholder, .cform textarea::placeholder { color: var(--bg); opacity: .45; }
-.cform input:not([type=file]):focus, .cform textarea:focus { background: var(--bg); color: var(--fg); padding-left: 12px; }
-.cform input:focus::placeholder, .cform textarea:focus::placeholder { color: var(--fg); opacity: .4; }
-.cf-field.bad input, .cf-field.bad textarea, .cf-field.bad .cf-drop { border-color: var(--fg); box-shadow: 0 2px 0 var(--fg); }
-.cf-err { min-height: 1.2em; font-size: 11px; font-weight: 700; color: var(--fg); }
+.cform textarea { min-height: 150px; line-height: 1.6; }
+/* hints inside the fields: light grey on the dark box (about 7:1) */
+.cform input::placeholder, .cform textarea::placeholder { color: #a7adb8; opacity: 1; }
+/* browser autofill keeps the same dark box and light text */
+.cform input:-webkit-autofill { -webkit-text-fill-color: var(--fg); box-shadow: inset 0 0 0 100px var(--bg); caret-color: var(--fg); }
+/* the field you are in gets a cream outline */
+.cform input:not([type=file]):focus, .cform textarea:focus { box-shadow: 0 0 0 3px var(--fg); }
+.cform input:-webkit-autofill:focus { box-shadow: inset 0 0 0 100px var(--bg), 0 0 0 3px var(--fg); }
+/* a field with a problem: a cream outline plus the message under it, in dark bold */
+.cf-field.bad input, .cf-field.bad textarea, .cf-field.bad .cf-drop { box-shadow: 0 0 0 3px var(--fg); }
+.cf-err { min-height: 1.2em; font-size: 12px; font-weight: 800; color: var(--bg); }
 .cf-err:not(:empty)::before { content: "! "; }
 
 .cf-drop {
   position: relative; display: flex; align-items: center; justify-content: space-between; gap: 16px;
   min-height: 64px; padding: 14px 16px; border: 2px dashed var(--bg); cursor: pointer;
-  font-size: 13px !important; letter-spacing: .06em !important; transition: background .2s, color .2s;
+  font-size: 14px !important; letter-spacing: .06em !important; transition: background .2s, color .2s;
 }
 .cf-drop input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
 .cf-drop.over, .cf-drop:focus-within { background: var(--bg); color: var(--fg); }
 @media (hover: hover) { .cf-drop:hover { background: var(--bg); color: var(--fg); } }
-.cf-drop-empty span { font-weight: 400; text-transform: none; opacity: .7; margin-left: 8px; }
+.cf-drop-empty span { font-weight: 600; text-transform: none; margin-left: 8px; }
 .cf-drop-file { display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 100%; }
 .cf-drop-file[hidden], .cf-drop-empty[hidden] { display: none; }
 .cf-file-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-transform: none; }
@@ -441,7 +447,7 @@ body:not(.is-booting) #boot { opacity: 0; visibility: hidden; }
 .cf-send:focus-visible { color: var(--fg); padding-right: 32px; }
 @media (hover: hover) { .cf-send:hover { color: var(--fg); padding-right: 32px; } }
 .cf-send[disabled] { cursor: progress; opacity: .8; }
-.cf-status { font-size: 13px; font-weight: 700; white-space: pre-wrap; }
+.cf-status { font-size: 14px; font-weight: 800; white-space: pre-wrap; }
 .cf-status a { text-decoration: underline; text-underline-offset: 3px; }
 
 .contact-grid {
