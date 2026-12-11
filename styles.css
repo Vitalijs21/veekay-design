@@ -337,9 +337,17 @@ body:not(.is-booting) #boot { opacity: 0; visibility: hidden; }
 .index-row .cat, .index-row .go { font-size: 12px; color: var(--dim); white-space: nowrap; }
 .index-row .cat { text-align: right; }
 .index-row .go { text-align: right; color: var(--fg); }
-.index-row a:hover { background: var(--red); color: var(--bg); padding-left: 14px; padding-right: 14px; }
-.index-row a:hover .n, .index-row a:hover .cat,
-.index-row a:hover .go, .index-row a:hover .dots { color: var(--bg); }
+/* hover only where the device can really hover (phones "stick" hover on tap); phones get a
+   quick tap highlight instead */
+@media (hover: hover) {
+  .index-row a:hover { background: var(--red); color: var(--bg); padding-left: 14px; padding-right: 14px; }
+  .index-row a:hover .n, .index-row a:hover .cat,
+  .index-row a:hover .go, .index-row a:hover .dots { color: var(--bg); }
+}
+@media (hover: none) {
+  .index-row a { -webkit-tap-highlight-color: transparent; }
+  .index-row a:active { background: var(--bg-2); box-shadow: inset 3px 0 0 var(--red); }
+}
 
 /* with a mouse, the hovered row shows a slice of the project in ASCII behind it */
 .index-row a { position: relative; isolation: isolate; }
@@ -531,11 +539,25 @@ body.menu-open .menu-scrim { opacity: 1; visibility: visible; }
   .hdr-col { display: none; }
   .statement { grid-template-columns: 1fr; padding-top: 14vh; }
   .btn { grid-column: 1; }
-  .index-row a { grid-template-columns: 3ch minmax(0, 1fr) var(--aw-w); gap: 12px; }
-  .index-list { --aw-w: 84px; }
-  .index-row .aw { font-size: 7.5px; letter-spacing: .03em; }
-  .index-row .aw-ida { height: 26px; }
-  .index-row .dots, .index-row .cat, .index-row .go { display: none; }
+  /* phones: the award sits beside the title (a compact IDA mark with its level and year under it),
+     the category on a small line below; rows without an award give the title the full width */
+  .index-row a {
+    grid-template-columns: 3ch minmax(0, 1fr) auto;
+    grid-template-areas: "n t aw" ". cat cat";
+    gap: 7px 12px; padding: 16px 0; align-items: center;
+  }
+  .index-row .n { grid-area: n; align-self: start; padding-top: .35em; }
+  .index-row .t { grid-area: t; font-size: clamp(17px, 4.9vw, 26px); line-height: 1.1; }
+  .index-row .cat { grid-area: cat; display: block; text-align: left; font-size: 11px; white-space: normal; min-width: 0; }
+  /* the award in one line beside the title: IDA mark, then level and year */
+  .index-row .aw {
+    grid-area: aw; align-self: start; margin-top: .15em;
+    display: flex; align-items: center; gap: 5px; width: auto;
+    font-size: 9px; letter-spacing: .05em; white-space: nowrap;
+  }
+  .index-row .aw:empty { display: none; }
+  .index-row .aw-ida { width: 34px; height: 15px; margin: 0; flex: none; }
+  .index-row .dots, .index-row .go { display: none; }
   .contact-grid { grid-template-columns: 1fr; }
   .cf-grid { grid-template-columns: 1fr; gap: 22px; }
   .cf-drop { flex-wrap: wrap; }
