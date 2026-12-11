@@ -35,7 +35,7 @@
 .meta dt::before { content: "> "; color: var(--red); }
 .meta dd { display: grid; gap: 6px; justify-items: start; }
 .lnk { border-bottom: 1px dashed var(--dim); }
-.lnk:hover { color: var(--red); border-color: var(--red); }
+@media (hover: hover) { .lnk:hover { color: var(--red); border-color: var(--red); } }
 .award { display: grid; justify-items: start; gap: 4px; color: var(--aw); }
 .award .aw-ida { display: block; width: 120px; height: 38px; }
 .award .aw-t { display: flex; gap: 10px; font-size: 10px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
@@ -43,7 +43,7 @@
 
 /* framed figure ----------------------------------------------------------- */
 .fig { --fb: 20px; position: relative; padding: var(--fb); color: #3b4150; transition: color .25s; }
-.fig:hover { color: var(--red); }
+@media (hover: hover) { .fig:hover { color: var(--red); } }
 .fig-box { position: relative; overflow: hidden; background: var(--bg-2); }
 .fig-box img, .fig-box video { display: block; width: 100%; height: auto; }
 .fe, .fc { position: absolute; font-style: normal; font-size: 11px; line-height: var(--fb); pointer-events: none; }
@@ -101,7 +101,7 @@
 .prose h3 { font-size: 15px; color: var(--fg); font-weight: 800; letter-spacing: -.01em; margin-top: 1.6em; }
 .prose strong { color: var(--fg); }
 .prose a { color: var(--fg); border-bottom: 1px dashed var(--red); }
-.prose a:hover { color: var(--red); }
+@media (hover: hover) { .prose a:hover { color: var(--red); } }
 .prose.wide { max-width: 72ch; }
 
 .media { display: grid; gap: 14px; }
@@ -141,7 +141,7 @@
   transition: background .15s, color .15s, padding .25s var(--ease);
 }
 .cta .arr { font-size: .8em; }
-.cta:hover { background: var(--red); color: var(--bg); padding-left: 14px; padding-right: 14px; }
+@media (hover: hover) { .cta:hover { background: var(--red); color: var(--bg); padding-left: 14px; padding-right: 14px; } }
 
 /* next project ------------------------------------------------------------- */
 .next { margin-top: 16vh; border-top: 1px solid var(--faint); border-bottom: 1px solid var(--faint); }
@@ -149,13 +149,13 @@
 .nx-k { font-size: 11px; font-weight: 700; letter-spacing: .1em; color: var(--red); }
 .nx-t { font-size: clamp(34px, 7vw, 110px); font-weight: 800; letter-spacing: -.05em; line-height: .95; text-transform: uppercase; }
 .nx-c { font-size: 12px; color: var(--dim); }
-.next a:hover { background: var(--red); color: var(--bg); padding-left: 18px; padding-right: 18px; }
-.next a:hover .nx-k, .next a:hover .nx-c { color: var(--bg); }
+@media (hover: hover) { .next a:hover { background: var(--red); color: var(--bg); padding-left: 18px; padding-right: 18px; } }
+@media (hover: hover) { .next a:hover .nx-k, .next a:hover .nx-c { color: var(--bg); } }
 
 /* footer ------------------------------------------------------------------- */
 .case-foot { padding: 8vh var(--pad) 4vh; font-size: 12px; }
 .cf-row { display: flex; flex-wrap: wrap; gap: 14px 40px; padding-bottom: 6vh; }
-.cf-row a:hover { color: var(--red); }
+@media (hover: hover) { .cf-row a:hover { color: var(--red); } }
 .cf-row .back-top { margin-left: auto; }
 .case-foot .credit { display: flex; justify-content: space-between; gap: 20px; color: var(--dim); font-size: 11px; border-top: 1px dashed var(--faint); padding-top: 16px; }
 
